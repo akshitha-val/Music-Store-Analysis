@@ -51,4 +51,52 @@ WHERE track_id
 	    WHERE genre.name LIKE 'Rock')
 ORDER BY email;
 
--
+-- Q7. Let's invite the artists who have written the most rock music in our dataset. 
+--     Write a query that returns the Artist name and total track count of the top 10 rock bands.
+
+SELECT artist.artist_id, artist.name, COUNT(track.track_id) AS num_of_songs
+FROM artist
+JOIN album ON album.artist_id = artist.artist_id
+JOIN track ON track.album_id = album.album_id
+WHERE genre_id 
+	IN (SELECT genre_id 
+	    FROM genre
+	    WHERE name LIKE 'Rock')
+GROUP BY artist.artist_id
+ORDER BY num_of_songs DESC
+LIMIT 10;
+
+-- Q8. Return all the track names that have a song length longer than the average song length. 
+--     Return the Name and Milliseconds for each track. Order by the song length with the longest songs listed first.
+
+SELECT name, milliseconds
+FROM track
+WHERE milliseconds > (SELECT AVG(milliseconds) as avg_track_length
+		      	FROM track)
+ORDER BY milliseconds DESC;
+
+-- Q9. Find how much amount spent by each customer on artists. Write a query to return the customer name, artist name, and total spent.
+
+WITH best_selling_artist AS 
+	(SELECT artist.artist_id AS artist_id, 
+		artist.name AS artist_name, 
+		SUM(invoice_line.unit_price * invoice_line.quantity) AS total_spent
+	 FROM invoice_line
+	 JOIN track ON track.track_id = invoice_line.track_id
+	 JOIN album ON album.album_id = track.album_id
+	 JOIN artist ON artist.artist_id = album.artist_id
+	 GROUP BY 1
+	 ORDER BY 3 DESC)
+SELECT c.customer_id AS customer_id, 
+	c.first_name AS name, 
+	bsa.artist_name AS artist_name, 
+	SUM(il.unit_price * il.quantity) AS total_spent
+FROM invoice i
+JOIN customer c ON c.customer_id = i.customer_id
+JOIN invoice_line il ON il.invoice_id = i.invoice_id
+JOIN track t ON t.track_id = il.track_id
+JOIN album al ON al.album_id = t.album_id
+JOIN best_selling_artist bsa ON bsa.artist_id = al.artist_id
+GROUP BY 1, 2, 3
+ORDER BY 4 DESC;
+
