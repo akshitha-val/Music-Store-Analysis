@@ -121,3 +121,26 @@ SELECT country, genre_name, purchases
 FROM popular_genre 
 WHERE row_num <= 1;
 
+-- Q11. Write a query that determines the customer that has spent the most on music for each country. Write a query that returns the country along with the top customer and how much they spent. For countries where the top amount spent is shared, provide all customers who spent this amount.
+
+WITH customer_with_country AS
+	(SELECT customer.customer_id, first_name, last_name, billing_country, SUM(total) AS total_spent,
+	ROW_NUMBER() OVER(PARTITION BY billing_country ORDER BY SUM(total) DESC) AS row_num
+	FROM invoice
+	JOIN customer ON customer.customer_id = invoice.customer_id
+	GROUP BY 1,2,3,4
+	ORDER BY 4, 5 DESC)
+SELECT customer_id, first_name, last_name, billing_country, total_spent
+FROM customer_with_country
+WHERE row_num = 1;
+
+-- Q12. Who are the most popular artists?
+
+SELECT COUNT(invoice_line.quantity) AS purchases, artist.name AS artist_name
+FROM invoice_line 
+JOIN track ON track.track_id = invoice_line.track_id
+JOIN album ON album.album_id = track.album_id
+JOIN artist ON artist.artist_id = album.artist_id
+GROUP BY 2
+ORDER BY 1 DESC;
+
