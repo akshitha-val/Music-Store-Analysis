@@ -144,3 +144,26 @@ JOIN artist ON artist.artist_id = album.artist_id
 GROUP BY 2
 ORDER BY 1 DESC;
 
+-- Q13. Which is the most popular song?
+
+SELECT COUNT(invoice_line.quantity) AS purchases, track.name AS song_name
+FROM invoice_line 
+JOIN track ON track.track_id = invoice_line.track_id
+GROUP BY 2
+ORDER BY 1 DESC;
+
+-- Q14. What are the average prices of different types of music?
+
+WITH purchases AS
+	(SELECT genre.name AS genre, SUM(total) AS total_spent
+	FROM invoice
+	JOIN invoice_line ON invoice.invoice_id = invoice_line.invoice_id
+	JOIN track ON track.track_id = invoice_line.track_id
+	JOIN genre ON genre.genre_id = track.genre_id
+	GROUP BY 1
+	ORDER BY 2)
+SELECT genre, CONCAT('$', ROUND(AVG(total_spent))) AS total_spent
+FROM purchases
+GROUP BY genre;
+
+
