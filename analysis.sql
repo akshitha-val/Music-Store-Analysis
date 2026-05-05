@@ -166,4 +166,11 @@ SELECT genre, CONCAT('$', ROUND(AVG(total_spent))) AS total_spent
 FROM purchases
 GROUP BY genre;
 
+-- Q15. What are the most popular countries for music purchases?
 
+SELECT COUNT(invoice_line.quantity) AS purchases, customer.country
+FROM invoice_line 
+JOIN invoice ON invoice.invoice_id = invoice_line.invoice_id
+JOIN customer ON customer.customer_id = invoice.customer_id
+GROUP BY country
+ORDER BY purchases DESC;
