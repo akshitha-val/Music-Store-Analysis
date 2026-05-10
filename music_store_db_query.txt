@@ -3,3 +3,14 @@
 BEGIN;
 
 
+CREATE TABLE public.album
+(
+    album_id character varying(30) NOT NULL,
+    title character varying(150),
+    artist_id character varying(30),
+    PRIMARY KEY (album_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
