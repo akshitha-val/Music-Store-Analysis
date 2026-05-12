@@ -14,3 +14,34 @@ WITH (
     OIDS = FALSE
 );
 
+CREATE TABLE public.artist
+(
+    artist_id character varying(30) NOT NULL,
+    name character varying(150),
+    PRIMARY KEY (artist_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.customer
+(
+    customer_id character varying(30) NOT NULL,
+    first_name character(30),
+    last_name character(30),
+    company character varying(150),
+    address character varying(250),
+    city character varying(30),
+    state character varying(30),
+    country character varying(30),
+    postal_code character varying(30),
+    phone character varying(30),
+    fax character varying(30),
+    email character varying(30),
+    support_rep_id character varying(30),
+    PRIMARY KEY (customer_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
