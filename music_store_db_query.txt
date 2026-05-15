@@ -45,3 +45,37 @@ WITH (
     OIDS = FALSE
 );
 
+CREATE TABLE public.employee
+(
+    employee_id character varying(30) NOT NULL,
+    last_name character(50),
+    first_name character(50),
+    title character varying(250),
+    reports_to character varying(30),
+    levels character varying(10),
+    birth_date timestamp without time zone,
+    hire_date timestamp without time zone,
+    address character varying(120),
+    city character varying(50),
+    state character varying(50),
+    country character varying(30),
+    postal_code character varying(30),
+    phone character varying(30),
+    fax character varying(30),
+    email character varying(30),
+    PRIMARY KEY (employee_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.genre
+(
+    genre_id character varying(30) NOT NULL,
+    name character varying(50),
+    PRIMARY KEY (genre_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
