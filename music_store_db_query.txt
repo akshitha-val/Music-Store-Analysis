@@ -79,3 +79,78 @@ WITH (
     OIDS = FALSE
 );
 
+CREATE TABLE public.invoice
+(
+    invoice_id character varying(30) NOT NULL,
+    customer_id character varying(30),
+    invoice_date timestamp without time zone,
+    billing_address character varying(120),
+    billing_city character varying(30),
+    billing_state character varying(30),
+    billing_country character varying(30),
+    billing_postal character varying(30),
+    total double precision,
+    PRIMARY KEY (invoice_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.invoice_line
+(
+    invoice_line_id character varying(30) NOT NULL,
+    invoice_id character varying(30),
+    track_id character varying(30),
+    unit_price numeric,
+    quantity integer,
+    PRIMARY KEY (invoice_line_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.media_type
+(
+    media_type_id character varying(30) NOT NULL,
+    name character varying(30),
+    PRIMARY KEY (media_type_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.playlist
+(
+    playlist_id character varying(30) NOT NULL,
+    name character varying(50),
+    PRIMARY KEY (playlist_id)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.playlist_track
+(
+    playlist_id character varying(30),
+    track_id character varying(50)
+)
+WITH (
+    OIDS = FALSE
+);
+
+CREATE TABLE public.track
+(
+    track_id character varying(30) NOT NULL,
+    name character varying(250),
+    album_id character varying(30),
+    media_type_id character varying(30),
+    genre_id character varying(30),
+    composer character varying(250),
+    milliseconds bigint,
+    bytes integer,
+    unit_price numeric,
+    PRIMARY KEY (track_id)
+)
+WITH (
+    OIDS = FALSE
+);
